@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart</title>
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<div class="invoice-box">
+    <h1>Your Order 🛒</h1>
+
+    <div id="cart-items-display"></div>
+
+    <div class="total-section">
+        <p>Total Amount: <strong>₹<span id="total-price">0</span></strong></p>
+    </div>
+
+    <!-- Address Input -->
+    <div style="margin-top:20px;">
+        <label for="address"><strong>Delivery Address:</strong></label>
+        <textarea id="address" rows="3" placeholder="Enter your full address..." style="width:100%; padding:10px; margin-top:5px;"></textarea>
+    </div>
+
+    <button class="order-btn" onclick="sendOrder()">Confirm on WhatsApp</button>
+    <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+
+    <br><br>
+    <a href="menu.html">Back to Menu</a>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('bismillahCart')) || [];
+
+function displayCart() {
+    const list = document.getElementById('cart-items-display');
+    const totalDisplay = document.getElementById('total-price');
+
+    let total = 0;
+    list.innerHTML = cart.length === 0 ? "<p>Cart is empty</p>" : "";
+
+    cart.forEach((item) => {
+        total += item.price;
+        list.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name}</span>
+                <span>₹${item.price}</span>
+            </div>
+        `;
+    });
+
+    totalDisplay.innerText = total;
+}
+
+function clearCart() {
+    localStorage.removeItem('bismillahCart');
+    cart = [];
+    displayCart();
+}
+
+function sendOrder() {
+
+    if (cart.length === 0) {
+        alert("Cart khali hai!");
+        return;
+    }
+
+    let address = document.getElementById("address").value.trim();
+
+    if (address === "") {
+        alert("Address likhna zaroori hai!");
+        return;
+    }
+
+    let total = document.getElementById('total-price').innerText;
+
+    let msg = "Bismillah Order:%0A" +
+        cart.map(i => `- ${i.name} (₹${i.price})`).join("%0A") +
+        "%0A%0AAddress: " + encodeURIComponent(address) +
+        "%0ATotal: ₹" + total;
+
+    window.open(`https://wa.me/918882050338?text=${msg}`, '_blank');
+}
+
+displayCart();
+</script>
+
+</body>
+</html>

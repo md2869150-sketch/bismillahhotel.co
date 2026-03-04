@@ -1,0 +1,140 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --gold: #c5a059;
+    --dark: #1a1a1a;
+    --gray: #f9f9f9;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.8;
+    background-color: #fff;
+    color: #333;
+    margin: 0;
+}
+
+/* Reusing Header Styles for Consistency */
+header {
+    background-color: var(--dark);
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav ul { display: flex; list-style: none; }
+nav ul li { margin-left: 25px; }
+nav ul li a { color: #fff; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; }
+
+/* About Heading */
+h1 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin: 50px 0 20px;
+    color: var(--dark);
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--gold);
+    margin: 10px auto;
+}
+
+/* History Section (dt/dd) */
+dt {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    text-align: center;
+    margin-top: 40px;
+}
+
+dd {
+    max-width: 800px;
+    margin: 10px auto 50px;
+    text-align: center;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #555;
+    padding: 0 20px;
+}
+
+/* Mission Section (Trust, Service, Khidmat) */
+section:first-of-type {
+    background-color: var(--dark);
+    padding: 40px 0;
+    margin-bottom: 60px;
+}
+
+section:first-of-type ol {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 50px;
+}
+
+section:first-of-type ol li {
+    color: var(--gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+}
+
+/* Why Choose Us Section (Detailed List) */
+section:last-of-type {
+    max-width: 1000px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+}
+
+section:last-of-type ol {
+    list-style: none;
+    counter-reset: my-counter; /* Custom numbering */
+}
+
+section:last-of-type ol li {
+    counter-increment: my-counter;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--dark);
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+}
+
+section:last-of-type ol li::before {
+    content: counter(my-counter);
+    background: var(--gold);
+    color: #fff;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    margin-right: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+section:last-of-type p {
+    margin-left: 50px;
+    color: #666;
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    section:first-of-type ol { flex-direction: column; align-items: center; gap: 20px; }
+    h1 { font-size: 2rem; }
+    section:last-of-type p { margin-left: 0; }
+}

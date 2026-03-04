@@ -1,0 +1,7 @@
+body { font-family: 'Poppins', sans-serif; background: #eee; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+.invoice-box { background: white; width: 400px; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+h1 { border-bottom: 2px solid #c5a059; padding-bottom: 10px; font-size: 1.8rem; }
+.cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.total-section { margin-top: 20px; font-size: 1.3rem; text-align: right; }
+.order-btn { background: #25D366; color: white; width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+.clear-btn { background: #ff4444; color: white; width: 100%; padding: 10px; border: none; border-radius: 8px; cursor: pointer; margin-top: 10px; }

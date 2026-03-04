@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Bismillah Hotel</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <header>
+        <div class="logo">BISMILLAH</div>
+        <nav>
+            <ul>
+                <li><a href="practice4.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="addcarditem.html" class="cart-nav">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="menu-container">
+        <h2>Our Menu</h2>
+        
+        <div class="menu-grid">
+            <div class="food-card">
+                <div class="food-info">
+                    <h3>Daal Makhni</h3>
+                    <p>Creamy lentils with butter</p>
+                    <span class="price">₹180</span>
+                </div>
+                <button class="add-btn" onclick="addToCart('Daal Makhni', 180)">Add to Cart</button>
+            </div>
+
+            <div class="food-card">
+                <div class="food-info">
+                    <h3>Chicken Kabab</h3>
+                    <p>Spicy grilled chicken mince</p>
+                    <span class="price">₹220</span>
+                </div>
+                <button class="add-btn" onclick="addToCart('Chicken Kabab', 220)">Add to Cart</button>
+            </div>
+            <div class="food-card">
+                <div class="food-info">
+                    <h3>anda or roti</h3>
+                    <p>cream sabji with roti</p>
+                    <span class="price">₹149</span>
+                </div>
+                <button class="add-btn" onclick="addToCart('anda or roti', 220)">Add to Cart</button>
+            </div>
+            
+            </div>
+    </main>
+
+    <script src="cart-logic.js"></script>
+</body>
+</html>
